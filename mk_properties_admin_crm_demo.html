@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MK Properties | Admin & CRM</title>
+<style>
+:root{--navy:#171d29;--gold:#c9a45c;--bg:#f4f5f7;--muted:#687386;--line:#e5e8ee}
+*{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;background:var(--bg);color:#202633}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;font-weight:700}
+.primary{background:var(--gold);color:#171717}.dark{background:var(--navy);color:white}.light{background:#edf0f4;color:#273142}.danger{background:#fee8e7;color:#a52b25}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:7px;background:white}
+label{display:block;font-size:12px;font-weight:700;color:#596273;margin:10px 0 5px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{background:white;padding:30px;border-radius:14px;width:min(420px,100%);box-shadow:0 12px 40px #17203318}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--gold)}
+.app{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:235px;background:var(--navy);color:white;padding:22px 15px}.sidebrand{padding:6px 10px 25px;border-bottom:1px solid #ffffff20}.sidebrand span{color:var(--gold)}.navbtn{display:block;width:100%;text-align:left;background:transparent;color:#d8dce4;margin-top:7px;padding:12px}.navbtn.active,.navbtn:hover{background:#ffffff18;color:white}.sidefoot{position:absolute;bottom:20px;left:18px;right:18px;color:#aeb7c5;font-size:12px}
+main{margin-left:235px;padding:26px;max-width:1500px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.top h1{margin:0;font-size:26px}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:18px}.metric{font-size:27px;font-weight:800;margin-top:9px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}.section{display:none}.section.active{display:block}.section h2{margin:0 0 15px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:280px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f8f9fb;color:#5d6676}td button{padding:7px 9px;margin:2px}.pill{display:inline-block;background:#edf0f4;border-radius:20px;padding:4px 8px;font-size:11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}.full{grid-column:1/-1}.modal{display:none;position:fixed;inset:0;background:#11182788;z-index:5;place-items:center;padding:16px}.modal.show{display:grid}.modalbox{background:white;width:min(600px,100%);max-height:90vh;overflow:auto;padding:22px;border-radius:12px}.modalhead{display:flex;justify-content:space-between;align-items:center}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.empty{padding:30px;text-align:center;color:var(--muted)}.notice{padding:12px;background:#fff8e9;border:1px solid #f1dfb7;border-radius:8px;color:#70541d;margin:15px 0;font-size:12px}
+@media(max-width:900px){.sidebar{width:68px;padding:15px 8px}.sidebrand{font-size:0;padding:8px 3px 20px}.sidebrand:after{content:"MK";font-size:18px}.navbtn{font-size:0;text-align:center}.navbtn:after{content:attr(data-short);font-size:17px}.sidefoot{display:none}main{margin-left:68px;padding:18px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:540px){.cards{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head>
+<body>
+<div class="login" id="login">
+ <div class="loginbox">
+  <div class="brand">MK <span>PROPERTIES</span></div><p class="muted">Admin & Sales CRM</p>
+  <div class="notice">Demo access for preview only. This standalone prototype stores data in this browser and is not a secure live multi-user system.</div>
+  <label>Role</label><select id="role"><option>Managing Director / Admin</option><option>Sales Team</option></select>
+  <label>Demo password</label><input id="password" type="password" placeholder="Enter demo password" value="mkdemo123">
+  <button class="primary" style="width:100%;margin-top:16px" onclick="login()">LOGIN TO DASHBOARD</button>
+  <p class="muted" style="font-size:11px">Demo password: mkdemo123</p>
+ </div>
+</div>
+<div class="app" id="app">
+<aside class="sidebar"><div class="sidebrand brand">MK <span>PROPERTIES</span></div>
+<button class="navbtn active" data-page="dashboard" data-short="⌂" onclick="showPage('dashboard')">⌂ &nbsp; Dashboard</button>
+<button class="navbtn" data-page="leads" data-short="♙" onclick="showPage('leads')">♙ &nbsp; Lead Management</button>
+<button class="navbtn" data-page="projects" data-short="▦" onclick="showPage('projects')">▦ &nbsp; Projects</button>
+<button class="navbtn" data-page="team" data-short="♧" onclick="showPage('team')">♧ &nbsp; Sales Team</button>
+<button class="navbtn" data-page="settings" data-short="⚙" onclick="showPage('settings')">⚙ &nbsp; Website Settings</button>
+<div class="sidefoot">Your Vision. Our Foundation.<br>Admin & CRM Preview</div></aside>
+<main>
+<div class="top"><div><div class="muted" id="roleLabel">Managing Director / Admin</div><h1 id="pageTitle">Dashboard</h1></div><button class="light" onclick="logout()">Log out</button></div>
+<section class="section active" id="dashboard">
+ <div class="cards">
+  <div class="card"><div class="muted">Total Leads</div><div class="metric" id="mLeads">0</div></div>
+  <div class="card"><div class="muted">New Enquiries</div><div class="metric" id="mNew">0</div></div>
+  <div class="card"><div class="muted">Site Visit Interested</div><div class="metric" id="mVisit">0</div></div>
+  <div class="card"><div class="muted">Projects Listed</div><div class="metric" id="mProjects">0</div></div>
+ </div>
+ <div class="grid2"><div class="panel"><h2>Recent Enquiries</h2><div id="recent"></div></div><div class="panel"><h2>Quick Actions</h2><p><button class="primary" onclick="openLead()">+ Add New Lead</button></p><p><button class="light" onclick="showPage('projects')">Manage Projects</button></p><p><button class="light" onclick="showPage('team')">Manage Sales Team</button></p></div></div>
+</section>
+<section class="section" id="leads"><div class="toolbar"><input id="leadSearch" placeholder="Search name, phone, location…" oninput="renderLeads()"><select id="leadFilter" onchange="renderLeads()" style="max-width:190px"><option value="">All statuses</option><option>New Enquiry</option><option>Details Shared</option><option>Site Visit Interested</option><option>Visited – Not Booked</option><option>Booking Ready</option><option>Closed</option></select><button class="primary" onclick="openLead()">+ Add Lead</button></div><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Location</th><th>Budget</th><th>Status</th><th>Next Follow-up</th><th>Actions</th></tr></thead><tbody id="leadRows"></tbody></table></div></section>
+<section class="section" id="projects"><div class="toolbar"><button class="primary" onclick="openProject()">+ Add Project</button></div><div class="tablewrap"><table><thead><tr><th>Project</th><th>Location</th><th>Type</th><th>Price / Notes</th><th>Actions</th></tr></thead><tbody id="projectRows"></tbody></table></div></section>
+<section class="section" id="team"><div class="toolbar"><button class="primary" onclick="openMember()">+ Add Team Member</button></div><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Role</th><th>Actions</th></tr></thead><tbody id="teamRows"></tbody></table></div></section>
+<section class="section" id="settings"><div class="panel" style="max-width:650px"><h2>Website Contact Details</h2><label>Business name</label><input id="bizName" value="MK Properties"><label>Contact number</label><input id="bizPhone" value="9003053391"><label>Office address</label><textarea id="bizAddress" rows="3">Ashok Nandavanam, Kolapakkam, Vandalur – 600127, Tamil Nadu</textarea><label>Tagline</label><input id="bizTag" value="Your Vision. Our Foundation."><button class="primary" style="margin-top:15px" onclick="saveSettings()">Save Settings</button><p class="muted" id="settingsMsg"></p></div></section>
+</main></div>
+
+<div class="modal" id="leadModal"><div class="modalbox"><div class="modalhead"><h2 id="leadModalTitle">Add Lead</h2><button class="light" onclick="closeModal('leadModal')">✕</button></div><input type="hidden" id="leadId"><div class="formgrid">
+<div><label>Customer name *</label><input id="lName"></div><div><label>Phone number *</label><input id="lPhone" inputmode="tel"></div>
+<div><label>Location</label><input id="lLocation"></div><div><label>Budget</label><select id="lBudget"><option>Below ₹5 Lakhs</option><option>₹5–10 Lakhs</option><option>₹10–15 Lakhs</option><option>₹15 Lakhs+</option></select></div>
+<div><label>Purpose</label><select id="lPurpose"><option>Investment</option><option>Family Future</option><option>House Construction</option><option>Future Construction</option></select></div><div><label>Status</label><select id="lStatus"><option>New Enquiry</option><option>Details Shared</option><option>Site Visit Interested</option><option>Visited – Not Booked</option><option>Booking Ready</option><option>Closed</option></select></div>
+<div><label>Next follow-up date</label><input type="date" id="lFollow"></div><div><label>Assigned sales executive</label><input id="lAssigned"></div><div class="full"><label>Notes / Next action</label><textarea id="lNotes" rows="3"></textarea></div></div><div class="actions"><button class="light" onclick="closeModal('leadModal')">Cancel</button><button class="primary" onclick="saveLead()">Save Lead</button></div></div></div>
+
+<div class="modal" id="projectModal"><div class="modalbox"><div class="modalhead"><h2 id="projectModalTitle">Add Project</h2><button class="light" onclick="closeModal('projectModal')">✕</button></div><input type="hidden" id="pId"><label>Project name *</label><input id="pName"><label>Location</label><input id="pLocation"><label>Project type</label><input id="pType" placeholder="Residential Plots / Villa Plots"><label>Price / Details</label><textarea id="pDetails" rows="3"></textarea><div class="actions"><button class="light" onclick="closeModal('projectModal')">Cancel</button><button class="primary" onclick="saveProject()">Save Project</button></div></div></div>
+
+<div class="modal" id="memberModal"><div class="modalbox"><div class="modalhead"><h2>Add Team Member</h2><button class="light" onclick="closeModal('memberModal')">✕</button></div><label>Name *</label><input id="tName"><label>Phone</label><input id="tPhone"><label>Role</label><select id="tRole"><option>Sales Executive</option><option>Team Leader</option><option>Business Development Manager</option><option>Admin</option></select><div class="actions"><button class="light" onclick="closeModal('memberModal')">Cancel</button><button class="primary" onclick="saveMember()">Save Member</button></div></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('mk_'+k))||d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('mk_'+k,JSON.stringify(v));
+let leads=get('leads'),projects=get('projects',[
+{name:'Oragadam',location:'Oragadam',type:'Residential Plots',details:'Contact for current availability and pricing.'},
+{name:'Walajabad',location:'Walajabad',type:'Residential Plots',details:'Contact for current availability and pricing.'},
+{name:'East Tambaram – Mappedu',location:'Mappedu',type:'Villa Plots',details:'Contact for plot sizes and site visits.'},
+{name:'Acharapakkam',location:'Acharapakkam',type:'Residential Plots',details:'Contact for project details.'},
+{name:'Kutchi Kolathur',location:'Kutchi Kolathur',type:'Residential Plots',details:'Contact for project details.'}
+]),team=get('team');
+let currentRole='Managing Director / Admin';
+function login(){if($('password').value!=='mkdemo123'){alert('Incorrect demo password');return}currentRole=$('role').value;$('login').style.display='none';$('app').style.display='block';$('roleLabel').textContent=currentRole;renderAll()}
+function logout(){$('app').style.display='none';$('login').style.display='grid'}
+function showPage(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('pageTitle').textContent=({dashboard:'Dashboard',leads:'Lead Management',projects:'Projects',team:'Sales Team',settings:'Website Settings'})[id];if(id==='leads')renderLeads();if(id==='projects')renderProjects();if(id==='team')renderTeam()}
+function closeModal(id){$(id).classList.remove('show')}
+function openLead(id){let l=leads.find(x=>x.id===id)||{};$('leadModalTitle').textContent=id?'Edit Lead':'Add Lead';$('leadId').value=l.id||'';$('lName').value=l.name||'';$('lPhone').value=l.phone||'';$('lLocation').value=l.location||'';$('lBudget').value=l.budget||'Below ₹5 Lakhs';$('lPurpose').value=l.purpose||'Investment';$('lStatus').value=l.status||'New Enquiry';$('lFollow').value=l.follow||'';$('lAssigned').value=l.assigned||'';$('lNotes').value=l.notes||'';$('leadModal').classList.add('show')}
+function saveLead(){let name=$('lName').value.trim(),phone=$('lPhone').value.trim();if(!name||!phone){alert('Enter customer name and phone number');return}let id=$('leadId').value||String(Date.now()),item={id,name,phone,location:$('lLocation').value,budget:$('lBudget').value,purpose:$('lPurpose').value,status:$('lStatus').value,follow:$('lFollow').value,assigned:$('lAssigned').value,notes:$('lNotes').value};let i=leads.findIndex(x=>x.id===id);if(i>=0)leads[i]=item;else leads.unshift(item);put('leads',leads);closeModal('leadModal');renderAll()}
+function renderLeads(){let q=$('leadSearch').value.toLowerCase(),f=$('leadFilter').value;let arr=leads.filter(x=>(!f||x.status===f)&&[x.name,x.phone,x.location].join(' ').toLowerCase().includes(q));$('leadRows').innerHTML=arr.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.purpose||'')}</span></td><td>${esc(x.phone)}</td><td>${esc(x.location||'—')}</td><td>${esc(x.budget||'—')}</td><td><span class="pill">${esc(x.status)}</span></td><td>${esc(x.follow||'—')}</td><td><button class="light" onclick="openLead('${x.id}')">Edit</button><button class="danger" onclick="deleteLead('${x.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No leads found. Add your first enquiry.</td></tr>'}
+function deleteLead(id){if(confirm('Delete this lead?')){leads=leads.filter(x=>x.id!==id);put('leads',leads);renderAll()}}
+function openProject(id){let p=projects.find(x=>x.id===id)||{};$('projectModalTitle').textContent=id?'Edit Project':'Add Project';$('pId').value=p.id||'';$('pName').value=p.name||'';$('pLocation').value=p.location||'';$('pType').value=p.type||'';$('pDetails').value=p.details||'';$('projectModal').classList.add('show')}
+function saveProject(){let name=$('pName').value.trim();if(!name){alert('Enter project name');return}let id=$('pId').value||String(Date.now()),item={id,name,location:$('pLocation').value,type:$('pType').value,details:$('pDetails').value};let i=projects.findIndex(x=>x.id===id);if(i>=0)projects[i]=item;else projects.push(item);put('projects',projects);closeModal('projectModal');renderAll()}
+function renderProjects(){$('projectRows').innerHTML=projects.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.location||'—')}</td><td>${esc(x.type||'—')}</td><td>${esc(x.details||'—')}</td><td><button class="light" onclick="openProject('${x.id||''}')">Edit</button><button class="danger" onclick="deleteProject('${x.id||''}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No projects added.</td></tr>'}
+function deleteProject(id){if(confirm('Delete this project?')){projects=projects.filter(x=>x.id!==id);put('projects',projects);renderAll()}}
+function openMember(){$('tName').value='';$('tPhone').value='';$('tRole').value='Sales Executive';$('memberModal').classList.add('show')}
+function saveMember(){let name=$('tName').value.trim();if(!name){alert('Enter team member name');return}team.push({id:String(Date.now()),name,phone:$('tPhone').value,role:$('tRole').value});put('team',team);closeModal('memberModal');renderTeam()}
+function renderTeam(){$('teamRows').innerHTML=team.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.role)}</td><td><button class="danger" onclick="deleteMember('${x.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No team members added yet.</td></tr>'}
+function deleteMember(id){if(confirm('Remove team member?')){team=team.filter(x=>x.id!==id);put('team',team);renderTeam()}}
+function saveSettings(){let s={name:$('bizName').value,phone:$('bizPhone').value,address:$('bizAddress').value,tag:$('bizTag').value};put('settings',s);$('settingsMsg').textContent='Settings saved in this browser.'}
+function renderAll(){leads=get('leads');projects=get('projects',projects);team=get('team');$('mLeads').textContent=leads.length;$('mNew').textContent=leads.filter(x=>x.status==='New Enquiry').length;$('mVisit').textContent=leads.filter(x=>x.status==='Site Visit Interested').length;$('mProjects').textContent=projects.length;$('recent').innerHTML=leads.slice(0,5).map(x=>`<p><b>${esc(x.name)}</b> <span class="pill">${esc(x.status)}</span><br><span class="muted">${esc(x.phone)}</span></p>`).join('')||'<p class="empty">No enquiries yet.</p>';renderLeads();renderProjects();renderTeam();let s=get('settings',null);if(s){$('bizName').value=s.name;$('bizPhone').value=s.phone;$('bizAddress').value=s.address;$('bizTag').value=s.tag}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
